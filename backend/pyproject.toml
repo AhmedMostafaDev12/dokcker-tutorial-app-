@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mysite"
+version = "0.1.0"
+description = "FastAPI todo backend"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.30.6",
+    "pydantic==2.9.2",
+    "motor==3.6.0",
+]
+
+[project.scripts]
+mysite = "mysite.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mysite"]

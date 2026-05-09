@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Todo</title></head>
+<body>
+  <h1>Todo List</h1>
+  <input id="inp" placeholder="Add todo..." />
+  <button onclick="add()">Add</button>
+  <ul id="list"></ul>
+  <script>
+    const API = 'http://localhost:8000';
+    async function load() {
+      const res = await fetch(API + '/todos');
+      const todos = await res.json();
+      document.getElementById('list').innerHTML = todos.map(t =>
+        `<li>${t.text} <button onclick="del('${t.id}')">x</button></li>`
+      ).join('');
+    }
+    async function add() {
+      const text = document.getElementById('inp').value;
+      await fetch(API + '/todos', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text}) });
+      document.getElementById('inp').value = '';
+      load();
+    }
+    async function del(id) {
+      await fetch(API + '/todos/' + id, { method:'DELETE' });
+      load();
+    }
+    load();
+  </script>
+</body>
+</html>
